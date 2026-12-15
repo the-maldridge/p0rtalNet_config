@@ -46,7 +46,7 @@
 
 - name: Generate TLS Certificate
   ansible.builtin.command:
-    cmd: nsutil certgen netauth.dal.michaelwashere.net
+    cmd: nsutil certgen --validity 87600h netauth.dal.michaelwashere.net
     chdir: /etc/netauth/keys
     creates: tls.key
   notify:
