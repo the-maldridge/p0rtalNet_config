@@ -30,7 +30,7 @@ job "llama" {
       driver = "docker"
 
       config {
-        image = "llama-cpp/vulkan:v1.0.0"
+        image = "llama-cpp/vulkan:v1.1.1"
         args = ["--models-preset", "/local/models.ini"]
 
         devices = [{
@@ -142,6 +142,26 @@ top-k = 20
 min-p = 0.0
 jinja = true
 spec-draft-model = /root/.cache/models/mtp-Qwen3.8-Flash-Next-Q8_0.gguf
+spec-type = draft-mtp
+spec-draft-n-max = 2
+
+[qwen4_35b_a3b]
+hf-repo = unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_XL
+no-mmproj = true
+device = vulkan0
+n-gpu-layers = 99
+flash-attn = true
+ctx-size = 262144
+parallel = 1
+cache-type-k = q8_0
+cache-type-v = q8_0
+batch-size = 2048
+ubatch-size = 512
+temp = 1.0
+top-p = 0.95
+top-k = 20
+min-p = 0.0
+jinja = true
 spec-type = draft-mtp
 spec-draft-n-max = 2
 EOT
