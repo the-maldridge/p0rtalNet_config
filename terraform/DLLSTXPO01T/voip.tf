@@ -110,7 +110,7 @@ resource "ios_dial_peer_voip" "trmgel_east" {
   translation_profile_outgoing = ios_voice_translation_profile.outbound_4d.name
   huntstop                     = true
   destination_pattern          = "222......."
-  session_target               = "ipv4:172.27.127.1"
+  session_target               = "ipv4:172.27.127.17"
   voice_class_codec            = ios_voice_class_codec.trunk.tag
 }
 
