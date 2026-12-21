@@ -71,6 +71,7 @@ locals {
       trunks = {
         trk1 = { members = formatlist("%s", [27, 28]) }
         trk2 = { members = formatlist("%s", [3, 4]), untagged = "svcs" }
+        trk3 = { members = formatlist("%s", [5, 6]), tagged = ["res", "guest", "svcs", "iot", "tel", "dmz", "mgmt"] }
       }
       vlans = {
         res   = { id = 10, name = "Residential", is_primary = true }
@@ -87,7 +88,9 @@ locals {
         2  = { name = "deep-thought", tagged = ["res", "guest", "svcs", "iot", "tel", "dmz", "mgmt"] }
         3  = { name = "SaltMine-Leg1" }
         4  = { name = "SaltMine-Leg2" }
-        8  = { name = "framework", untagged = "res" }
+        5  = { name = "globaldynamics-Leg1" }
+        6  = { name = "globaldynamics-Leg2" }
+        8  = { name = "globaldynamics-oob", untagged = "mgmt" }
         20 = { name = "net-dock1", untagged = "peer" }
         21 = { name = "res-tail1", untagged = "res" }
         22 = { name = "ups0", untagged = "mgmt" }
