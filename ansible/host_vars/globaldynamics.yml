@@ -61,3 +61,6 @@ nomad_volumes:
   - name: moneyprinter_data
     path: /nomad/moneyprinter_data
     read_only: false
+  - name: jumpd_data
+    path: /nomad/jumpd
+    read_only: false
